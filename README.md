@@ -49,16 +49,8 @@ cd otakuoffice
 npm install
 ```
 
-3. **Veritabanını hazırlayın**
-```bash
-# Prisma client'ı oluştur
-npx prisma generate
 
-# İlk migration'ı çalıştır ve veritabanını oluştur
-npx prisma migrate dev
-```
-
-4. **Geliştirme modunda çalıştırın**
+3. **Geliştirme modunda çalıştırın**
 ```bash
 npm run dev
 ```
@@ -137,12 +129,6 @@ Bu komut bir web arayüzü açar (http://localhost:5555) ve veritabanınızı g�
 
 ### Yeni Migration Oluşturma
 
-Veritabanı şemasını değiştirdiğinizde:
-
-```bash
-npx prisma migrate dev
-```
-
 ### Kod Yapısı
 
 - **IPC İletişimi**: Main process ve renderer process arasındaki iletişim `electron/main.ts` içinde tanımlıdır
@@ -176,11 +162,6 @@ Ayarlar sayfasından easter egg'leri etkinleştirebilirsiniz:
 
 ## 🐛 Sorun Giderme
 
-### Prisma Client Generate Hatası
-
-```bash
-npx prisma generate
-```
 
 ### Electron Penceresi Açılmıyor
 
