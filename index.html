@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' 'unsafe-inline' 'unsafe-eval' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: https: file:; font-src 'self' data: file:; connect-src 'self' http://localhost:* ws://localhost:* wss://localhost:* ws://127.0.0.1:* http://127.0.0.1:*; worker-src 'self' blob: file:;" />
+    <title>Otaku Office</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      
+      console.log('🔍 HTML loaded, script will run...');
+      window.addEventListener('DOMContentLoaded', () => {
+        console.log('✅ DOMContentLoaded fired');
+        const root = document.getElementById('root');
+        console.log('📍 Root element:', root ? 'found' : 'NOT FOUND');
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+

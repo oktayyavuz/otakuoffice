@@ -1,0 +1,228 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 280 40% 98%;
+    --foreground: 280 40% 5%;
+
+    --card: 280 30% 100%;
+    --card-foreground: 280 40% 5%;
+
+    --popover: 280 30% 100%;
+    --popover-foreground: 280 40% 5%;
+
+    --primary: 280 70% 65%;
+    --primary-foreground: 280 40% 98%;
+
+    --secondary: 320 70% 85%;
+    --secondary-foreground: 280 40% 5%;
+
+    --muted: 280 20% 96%;
+    --muted-foreground: 280 20% 45%;
+
+    --accent: 310 70% 85%;
+    --accent-foreground: 280 40% 5%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 280 40% 98%;
+
+    --border: 280 20% 90%;
+    --input: 280 20% 90%;
+    --ring: 280 70% 65%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 280 30% 8%;
+    --foreground: 280 20% 98%;
+
+    --card: 280 25% 12%;
+    --card-foreground: 280 20% 98%;
+
+    --popover: 280 25% 12%;
+    --popover-foreground: 280 20% 98%;
+
+    --primary: 280 70% 65%;
+    --primary-foreground: 280 40% 5%;
+
+    --secondary: 320 50% 20%;
+    --secondary-foreground: 280 20% 98%;
+
+    --muted: 280 20% 15%;
+    --muted-foreground: 280 15% 65%;
+
+    --accent: 310 50% 20%;
+    --accent-foreground: 280 20% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 280 20% 98%;
+
+    --border: 280 20% 18%;
+    --input: 280 20% 18%;
+    --ring: 280 70% 65%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow: hidden;
+  }
+
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/80;
+  }
+}
+
+/* Easter Egg Animations */
+.easter-egg-nyan {
+  position: fixed;
+  top: 0;
+  left: -200px;
+  width: 200px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 9999;
+  animation: nyan-run 8s linear infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.easter-egg-bongo {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 40px;
+  z-index: 9999;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.easter-egg-dancing {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: dance-bounce 2s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.easter-egg-floating {
+  position: fixed;
+  top: 50%;
+  right: -100px;
+  width: 150px;
+  height: 150px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: float-around 15s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.easter-egg-party {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  height: 200px;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.7;
+  transform: translate(-50%, -50%);
+  animation: party-pulse 3s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes nyan-run {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: calc(100% + 200px);
+  }
+}
+
+@keyframes dance-bounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-5deg);
+  }
+}
+
+@keyframes float-around {
+  0% {
+    right: -100px;
+    top: 20%;
+  }
+  25% {
+    right: 20%;
+    top: 10%;
+  }
+  50% {
+    right: 20%;
+    top: 80%;
+  }
+  75% {
+    right: -100px;
+    top: 70%;
+  }
+  100% {
+    right: -100px;
+    top: 20%;
+  }
+}
+
+@keyframes party-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+
